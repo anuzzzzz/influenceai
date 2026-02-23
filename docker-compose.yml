@@ -1,0 +1,16 @@
+# Optional — use this for local development if you don't want Supabase Cloud + Upstash
+# Most people should just use Supabase Cloud (free tier) instead.
+
+version: '3.8'
+
+services:
+  # Only needed if you want local Redis instead of Upstash
+  redis:
+    image: redis:7-alpine
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_data:/data
+
+volumes:
+  redis_data:
